@@ -14,7 +14,8 @@ import {
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { useMode } from "@/context/ModeContext";
-import { PROFILE, PROJECTS } from "@/data/portfolio";
+import { PROFILE } from "@/data/profile";
+import { FEATURED_PROJECT_SUMMARIES } from "@/data/projects-summary";
 import TiltCard from "@/components/ui/TiltCard";
 
 const STAT_ACCENTS = [
@@ -26,7 +27,7 @@ const STAT_ACCENTS = [
 
 export default function Hero() {
   const { mode, setTerminalOpen } = useMode();
-  const featured = PROJECTS.filter((p) => p.featured).slice(0, 4);
+  const featured = FEATURED_PROJECT_SUMMARIES.slice(0, 4);
 
   return (
     <section className="relative overflow-hidden py-14 md:py-22 lg:py-26">
@@ -142,24 +143,16 @@ export default function Hero() {
                 <div className="pointer-events-none absolute -inset-4 rounded-[2.5rem] bg-gradient-to-tr from-indigo-500/35 via-pink-400/30 to-cyan-400/35 blur-2xl -z-10" />
 
                 {/* Floating decorative badge - Top Left */}
-                <motion.div
-                  animate={{ y: [0, -7, 0] }}
-                  transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-                  className="hidden sm:flex absolute -left-10 top-6 z-20 items-center gap-2 rounded-2xl glass-card-strong px-3.5 py-2 text-xs font-semibold text-slate-800 shadow-lg pointer-events-none"
-                >
+                <div className="hidden sm:flex absolute -left-10 top-6 z-20 items-center gap-2 rounded-2xl glass-card-strong px-3.5 py-2 text-xs font-semibold text-slate-800 shadow-lg pointer-events-none">
                   <Sparkles className="w-4 h-4 text-pink-500" />
-                  <span>Multi-Agent AI</span>
-                </motion.div>
+                  <span>AI/ML Engineer</span>
+                </div>
 
                 {/* Floating decorative badge - Middle Right */}
-                <motion.div
-                  animate={{ y: [0, 7, 0] }}
-                  transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut", delay: 0.7 }}
-                  className="hidden sm:flex absolute -right-7 top-28 z-20 items-center gap-2 rounded-2xl glass-card-strong px-3.5 py-2 text-xs font-semibold text-slate-800 shadow-lg pointer-events-none"
-                >
+                <div className="hidden sm:flex absolute -right-7 top-28 z-20 items-center gap-2 rounded-2xl glass-card-strong px-3.5 py-2 text-xs font-semibold text-slate-800 shadow-lg pointer-events-none">
                   <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-r from-cyan-500 to-emerald-500" />
                   <span>11 Case Studies</span>
-                </motion.div>
+                </div>
 
                 <TiltCard maxTilt={6} className="rounded-[2rem]">
                   <div className="glass-card-strong rounded-[2rem] p-4 shadow-2xl">

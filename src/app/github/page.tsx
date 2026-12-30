@@ -13,12 +13,12 @@ import {
   Tooltip,
   Cell,
 } from "recharts";
+import { PROFILE } from "@/data/profile";
 import {
   GITHUB_REPOS_SNAPSHOT,
-  PROFILE,
   REPO_LANGUAGE_BREAKDOWN,
   type GitHubRepoSnapshot,
-} from "@/data/portfolio";
+} from "@/data/github";
 
 interface LiveProfileStats {
   public_repos: number;

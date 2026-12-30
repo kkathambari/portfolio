@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Terminal as TerminalIcon, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useMode } from "@/context/ModeContext";
-import { PROFILE } from "@/data/portfolio";
+import { PROFILE } from "@/data/profile";
 
 interface HistoryEntry {
   command: string;

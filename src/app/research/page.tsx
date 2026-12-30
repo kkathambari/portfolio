@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check, Copy, ExternalLink, Quote, BookOpen } from "lucide-react";
-import { RESEARCH_ITEMS } from "@/data/portfolio";
+import { RESEARCH_ITEMS } from "@/data/research";
 
 export default function ResearchPage() {
   const [openBibtex, setOpenBibtex] = useState<string | null>(null);

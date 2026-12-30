@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 
 interface TiltCardProps {
   children: React.ReactNode;
@@ -8,16 +8,50 @@ interface TiltCardProps {
   maxTilt?: number;
 }
 
+const HOVER_QUERY = "(hover: hover) and (pointer: fine)";
+const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribeTiltPreference(callback: () => void) {
+  const hoverMq = window.matchMedia(HOVER_QUERY);
+  const reducedMq = window.matchMedia(REDUCED_QUERY);
+  hoverMq.addEventListener("change", callback);
+  reducedMq.addEventListener("change", callback);
+  return () => {
+    hoverMq.removeEventListener("change", callback);
+    reducedMq.removeEventListener("change", callback);
+  };
+}
+
+function getTiltEnabledSnapshot() {
+  return (
+    window.matchMedia(HOVER_QUERY).matches &&
+    !window.matchMedia(REDUCED_QUERY).matches
+  );
+}
+
+function getTiltEnabledServerSnapshot() {
+  return false;
+}
+
 export default function TiltCard({
   children,
   className = "",
-  maxTilt = 7,
+  maxTilt = 5,
 }: TiltCardProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [transform, setTransform] = useState("perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)");
-  const [glare, setGlare] = useState({ x: 50, y: 50, opacity: 0 });
+  const enabled = useSyncExternalStore(
+    subscribeTiltPreference,
+    getTiltEnabledSnapshot,
+    getTiltEnabledServerSnapshot
+  );
+  const [transform, setTransform] = useState(
+    "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)"
+  );
+  const [glareOpacity, setGlareOpacity] = useState(0);
+  const [glarePos, setGlarePos] = useState({ x: 50, y: 50 });
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!enabled) return;
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -26,14 +60,16 @@ export default function TiltCard({
     const rotateY = (px - 0.5) * maxTilt * 2;
     const rotateX = (0.5 - py) * maxTilt * 2;
     setTransform(
-      `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.015,1.015,1.015)`
+      `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.012,1.012,1.012)`
     );
-    setGlare({ x: px * 100, y: py * 100, opacity: 0.42 });
+    setGlarePos({ x: px * 100, y: py * 100 });
+    setGlareOpacity(0.32);
   };
 
   const handleLeave = () => {
+    if (!enabled) return;
     setTransform("perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)");
-    setGlare((prev) => ({ ...prev, opacity: 0 }));
+    setGlareOpacity(0);
   };
 
   return (
@@ -42,21 +78,23 @@ export default function TiltCard({
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
       style={{
-        transform,
-        transition: "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
-        transformStyle: "preserve-3d",
+        transform: enabled ? transform : undefined,
+        transition: enabled ? "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)" : undefined,
+        willChange: enabled ? "transform" : undefined,
       }}
       className={`relative ${className}`}
     >
       {children}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300"
-        style={{
-          opacity: glare.opacity,
-          background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(255,255,255,0.75) 0%, transparent 58%)`,
-        }}
-      />
+      {enabled && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300"
+          style={{
+            opacity: glareOpacity,
+            background: `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(255,255,255,0.68) 0%, transparent 56%)`,
+          }}
+        />
+      )}
     </div>
   );
 }

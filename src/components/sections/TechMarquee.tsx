@@ -32,11 +32,11 @@ export default function TechMarquee() {
   const repeated = [...ITEMS, ...ITEMS];
 
   return (
-    <div className="relative py-5 overflow-hidden border-y border-white/75 bg-white/35 backdrop-blur-xl no-print">
+    <div className="relative py-5 overflow-hidden border-y border-white/75 bg-white/40 backdrop-blur-lg no-print">
       <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#f3f0ff] to-transparent z-10" />
       <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#fdf2f8] to-transparent z-10" />
 
-      <div className="animate-marquee gap-4 items-center">
+      <div className="animate-marquee will-change-transform gap-4 items-center">
         {repeated.map((label, idx) => (
           <div
             key={`${label}-${idx}`}

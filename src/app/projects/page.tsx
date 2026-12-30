@@ -5,9 +5,12 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, ExternalLink, Search } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
-import { PROJECTS, type Project } from "@/data/portfolio";
+import {
+  PROJECT_SUMMARIES,
+  type ProjectCategory,
+} from "@/data/projects-summary";
 
-const CATEGORIES: ("All" | Project["category"])[] = [
+const CATEGORIES: ("All" | ProjectCategory)[] = [
   "All",
   "Multi-Agent AI",
   "Machine Learning",
@@ -33,11 +36,11 @@ const CATEGORY_CHIP: Record<string, string> = {
 };
 
 export default function ProjectsPage() {
-  const [selectedCategory, setSelectedCategory] = useState<"All" | Project["category"]>("All");
+  const [selectedCategory, setSelectedCategory] = useState<"All" | ProjectCategory>("All");
   const [query, setQuery] = useState("");
 
   const filtered = useMemo(() => {
-    return PROJECTS.filter((p) => {
+    return PROJECT_SUMMARIES.filter((p) => {
       const matchesCat = selectedCategory === "All" || p.category === selectedCategory;
       const q = query.trim().toLowerCase();
       const matchesQuery =
@@ -56,7 +59,7 @@ export default function ProjectsPage() {
         {/* Header */}
         <div className="max-w-3xl mb-12 space-y-4">
           <span className="inline-flex items-center rounded-full glass-pill px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-indigo-700">
-            Engineering Portfolio • {PROJECTS.length} Documented Systems
+            Engineering Portfolio • {PROJECT_SUMMARIES.length} Documented Systems
           </span>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900">
             Projects & <span className="text-gradient">Case Studies</span>

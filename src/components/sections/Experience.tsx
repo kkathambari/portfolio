@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Briefcase, GraduationCap, MapPin, ArrowRight } from "lucide-react";
-import { EDUCATION, EXPERIENCE } from "@/data/portfolio";
+import { EDUCATION, EXPERIENCE } from "@/data/profile";
 
 export default function Experience() {
   return (

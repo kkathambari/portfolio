@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useMode } from "@/context/ModeContext";
 import { Menu, Sparkles, Terminal, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { PROFILE } from "@/data/portfolio";
+import { PROFILE } from "@/data/profile";
 
 const NAV_LINKS = [
   { href: "/", label: "Overview" },
@@ -48,9 +48,8 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
-                  active ? "text-indigo-700 font-semibold" : "text-slate-600 hover:text-indigo-700"
-                }`}
+                className={`relative px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${active ? "text-indigo-700 font-semibold" : "text-slate-600 hover:text-indigo-700"
+                  }`}
               >
                 {active && (
                   <motion.span
@@ -120,11 +119,10 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-                    isActive(link.href)
-                      ? "bg-gradient-to-r from-indigo-500/15 to-pink-500/15 text-indigo-700 font-semibold"
-                      : "text-slate-700 hover:bg-indigo-50"
-                  }`}
+                  className={`px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${isActive(link.href)
+                    ? "bg-gradient-to-r from-indigo-500/15 to-pink-500/15 text-indigo-700 font-semibold"
+                    : "text-slate-700 hover:bg-indigo-50"
+                    }`}
                 >
                   {link.label}
                 </Link>

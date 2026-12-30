@@ -7,7 +7,7 @@ import { ModeProvider } from "@/context/ModeContext";
 import TerminalOverlay from "@/components/ui/TerminalOverlay";
 import AuroraBackground from "@/components/ui/AuroraBackground";
 import ScrollProgress from "@/components/ui/ScrollProgress";
-import { PROFILE } from "@/data/portfolio";
+import { PROFILE, SITE_URL } from "@/data/profile";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,31 +20,46 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: `${PROFILE.name} | ${PROFILE.role}`,
-  description: PROFILE.subheadline,
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${PROFILE.name} | AI/ML Engineer`,
+    template: `%s | ${PROFILE.name}`,
+  },
+  description:
+    "AI/ML Engineer and final-year Integrated M.Tech CSE candidate at Bharathidasan University. Creator of AIVA, TestPilot AI, and ResearchScribe v3.0.",
   keywords: [
     "Kathambari Kathirvel",
-    "AI Systems Engineer",
-    "Machine Learning Engineer",
-    "Backend Developer",
+    "AI/ML Engineer",
     "Multi-Agent AI",
+    "AIVA",
+    "TestPilot AI",
+    "ResearchScribe",
     "LangGraph",
+    "Hybrid RAG",
     "FastAPI",
+    "PyTorch",
     "Next.js",
-    "Cybersecurity",
     "Bharathidasan University",
   ],
   authors: [{ name: PROFILE.name, url: PROFILE.githubUrl }],
+  creator: PROFILE.name,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: `${PROFILE.name} — ${PROFILE.role}`,
-    description: PROFILE.headline,
     type: "website",
     locale: "en_US",
+    url: SITE_URL,
+    siteName: `${PROFILE.name} — Portfolio`,
+    title: `${PROFILE.name} | AI/ML Engineer`,
+    description:
+      "AI/ML Engineer | Final-Year Integrated M.Tech CSE. Explore AIVA, TestPilot AI, ResearchScribe v3.0, and reproducible ML research.",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${PROFILE.name} — ${PROFILE.role}`,
-    description: PROFILE.headline,
+    title: `${PROFILE.name} | AI/ML Engineer`,
+    description:
+      "AI/ML Engineer | Final-Year Integrated M.Tech CSE. Featured: AIVA • TestPilot AI • ResearchScribe.",
   },
 };
 

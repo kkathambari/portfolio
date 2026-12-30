@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { BrainCircuit, Code2, Database, Shield } from "lucide-react";
-import { SKILL_GROUPS } from "@/data/portfolio";
+import { SKILL_GROUPS } from "@/data/profile";
 
 const GROUP_STYLES: Record<
   string,

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, ReactNode } from "react";
+import { MotionConfig } from "framer-motion";
 
 type Mode = "recruiter" | "developer";
 
@@ -15,7 +16,6 @@ interface ModeContextType {
 const ModeContext = createContext<ModeContextType | undefined>(undefined);
 
 export function ModeProvider({ children }: { children: ReactNode }) {
-  // Default to Recruiter mode so Resume & LinkedIn visitors land directly on a clean executive view
   const [mode, setMode] = useState<Mode>("recruiter");
   const [terminalOpen, setTerminalOpen] = useState(false);
 
@@ -24,9 +24,11 @@ export function ModeProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <ModeContext.Provider value={{ mode, setMode, toggleMode, terminalOpen, setTerminalOpen }}>
-      {children}
-    </ModeContext.Provider>
+    <MotionConfig reducedMotion="user">
+      <ModeContext.Provider value={{ mode, setMode, toggleMode, terminalOpen, setTerminalOpen }}>
+        {children}
+      </ModeContext.Provider>
+    </MotionConfig>
   );
 }
 

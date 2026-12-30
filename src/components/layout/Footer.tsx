@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Mail, MapPin, ArrowUpRight } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { PROFILE } from "@/data/portfolio";
+import { PROFILE } from "@/data/profile";
 
 export default function Footer() {
   return (

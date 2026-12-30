@@ -1,24 +1,60 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Check, Copy, Mail, MapPin, Phone, Printer, ExternalLink } from "lucide-react";
+import {
+  Check,
+  Copy,
+  Download,
+  ExternalLink,
+  Globe,
+  Info,
+  Mail,
+  MapPin,
+  Phone,
+  Printer,
+} from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import {
   EDUCATION,
   EXPERIENCE,
   LINKEDIN_ABOUT_COPY,
   PROFILE,
-  PROJECTS,
   SKILL_GROUPS,
-} from "@/data/portfolio";
+} from "@/data/profile";
+import { PROJECT_SUMMARIES } from "@/data/projects-summary";
 
-const RESUME_PROJECTS = PROJECTS.filter((p) =>
-  ["aiva", "research-scribe", "testpilot", "aura", "rs-regime-gru", "phishing-detection", "vivaforge"].includes(p.slug)
+const RESUME_PDF_PATH = "/Kathambari_Kathirvel_Resume.pdf";
+
+const RESUME_PROJECTS = PROJECT_SUMMARIES.filter((p) =>
+  [
+    "aiva",
+    "testpilot",
+    "research-scribe",
+    "rs-regime-gru",
+    "aura",
+    "vivaforge",
+    "phishing-detection",
+  ].includes(p.slug)
 );
 
 export default function ResumePage() {
   const [copiedLinkedIn, setCopiedLinkedIn] = useState(false);
+  const [pdfAvailable, setPdfAvailable] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch(RESUME_PDF_PATH, { method: "HEAD" })
+      .then((res) => {
+        if (active) setPdfAvailable(res.ok);
+      })
+      .catch(() => {
+        if (active) setPdfAvailable(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handlePrint = () => {
     window.print();
@@ -34,40 +70,66 @@ export default function ResumePage() {
     <div className="min-h-screen py-14 md:py-20 print-container">
       <div className="container mx-auto max-w-4xl px-4 md:px-6">
         {/* Top Controls (hidden when printing) */}
-        <div className="no-print flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10">
-          <div className="space-y-2">
-            <span className="inline-flex items-center rounded-full glass-pill px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-indigo-700">
-              ATS-Friendly Format
-            </span>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
-              Resume & <span className="text-gradient">LinkedIn Kit</span>
-            </h1>
-            <p className="text-sm text-slate-600">
-              Click <strong>Print / Save PDF</strong> to export a clean, white-background ATS resume directly from your browser.
-            </p>
+        <div className="no-print flex flex-col gap-4 mb-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+            <div className="space-y-2">
+              <span className="inline-flex items-center rounded-full glass-pill px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-indigo-700">
+                ATS-Friendly Format
+              </span>
+              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+                Resume & <span className="text-gradient">LinkedIn Kit</span>
+              </h1>
+              <p className="text-sm text-slate-600">
+                Download the static PDF resume or use <strong>Print / Save PDF</strong> to export this clean ATS layout.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2.5 shrink-0">
+              <button
+                onClick={handleCopyLinkedIn}
+                className="inline-flex items-center gap-2 rounded-2xl glass-pill px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 hover:text-[#0A66C2] transition-colors"
+              >
+                {copiedLinkedIn ? (
+                  <>
+                    <Check className="w-4 h-4 text-emerald-600" /> Copied LinkedIn Bio
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-4 h-4 text-[#0A66C2]" /> Copy LinkedIn About
+                  </>
+                )}
+              </button>
+              <a
+                href={RESUME_PDF_PATH}
+                download="Kathambari_Kathirvel_Resume.pdf"
+                className={`inline-flex items-center gap-2 rounded-2xl px-5 py-2.5 text-xs sm:text-sm font-semibold transition-all ${
+                  pdfAvailable === false
+                    ? "glass-pill text-slate-500 cursor-not-allowed pointer-events-none opacity-70"
+                    : "btn-vibrant"
+                }`}
+                aria-disabled={pdfAvailable === false}
+              >
+                <Download className="w-4 h-4" /> Download PDF
+              </a>
+              <button
+                onClick={handlePrint}
+                className="inline-flex items-center gap-2 rounded-2xl glass-card-strong px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 hover:text-indigo-700 transition-colors"
+              >
+                <Printer className="w-4 h-4 text-indigo-600" /> Print / Save PDF
+              </button>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-2.5 shrink-0">
-            <button
-              onClick={handleCopyLinkedIn}
-              className="inline-flex items-center gap-2 rounded-2xl glass-pill px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 hover:text-[#0A66C2] transition-colors"
-            >
-              {copiedLinkedIn ? (
-                <>
-                  <Check className="w-4 h-4 text-emerald-600" /> Copied LinkedIn Bio
-                </>
-              ) : (
-                <>
-                  <Copy className="w-4 h-4 text-[#0A66C2]" /> Copy LinkedIn About
-                </>
-              )}
-            </button>
-            <button
-              onClick={handlePrint}
-              className="inline-flex items-center gap-2 rounded-2xl btn-vibrant px-5 py-2.5 text-xs sm:text-sm font-semibold"
-            >
-              <Printer className="w-4 h-4" /> Print / Save PDF
-            </button>
-          </div>
+
+          {pdfAvailable === false && (
+            <div className="flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50/90 px-4 py-3 text-xs text-amber-900">
+              <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+              <span>
+                Static file{" "}
+                <code className="font-mono font-semibold">public/Kathambari_Kathirvel_Resume.pdf</code>{" "}
+                hasn&apos;t been added yet. Drop your exported PDF there to enable one-click downloads, or use{" "}
+                <strong>Print / Save PDF</strong> above to export this formatted resume directly.
+              </span>
+            </div>
+          )}
         </div>
 
         {/* Printable ATS Resume Sheet */}
@@ -95,6 +157,14 @@ export default function ResumePage() {
               <span className="inline-flex items-center gap-1.5">
                 <Phone className="w-3.5 h-3.5 text-indigo-600" /> {PROFILE.phone}
               </span>
+              <a
+                href={PROFILE.siteUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-indigo-700 transition-colors"
+              >
+                <Globe className="w-3.5 h-3.5 text-indigo-600" /> kathambari-portfolio.vercel.app
+              </a>
               <a
                 href={PROFILE.linkedinUrl}
                 target="_blank"

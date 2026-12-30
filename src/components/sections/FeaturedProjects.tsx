@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
-import { PROJECTS } from "@/data/portfolio";
+import { FEATURED_PROJECT_SUMMARIES, PROJECT_SUMMARIES } from "@/data/projects-summary";
 
 const CATEGORY_STYLES: Record<string, { bar: string; chip: string }> = {
   "Multi-Agent AI": {
@@ -30,7 +30,7 @@ const CATEGORY_STYLES: Record<string, { bar: string; chip: string }> = {
 };
 
 export default function FeaturedProjects() {
-  const featured = PROJECTS.filter((p) => p.featured);
+  const featured = FEATURED_PROJECT_SUMMARIES;
 
   return (
     <section id="projects" className="py-20 md:py-24">
@@ -51,7 +51,7 @@ export default function FeaturedProjects() {
             href="/projects"
             className="inline-flex items-center gap-2 rounded-full glass-pill px-5 py-2.5 text-sm font-semibold text-indigo-700 hover:text-pink-600 transition-colors shrink-0"
           >
-            View all {PROJECTS.length} projects <ArrowRight className="w-4 h-4" />
+            View all {PROJECT_SUMMARIES.length} projects <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
