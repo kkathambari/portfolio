@@ -1,0 +1,39 @@
+"use client";
+
+import React, { createContext, useContext, useState, ReactNode } from "react";
+
+type Mode = "recruiter" | "developer";
+
+interface ModeContextType {
+  mode: Mode;
+  setMode: (mode: Mode) => void;
+  toggleMode: () => void;
+  terminalOpen: boolean;
+  setTerminalOpen: (open: boolean) => void;
+}
+
+const ModeContext = createContext<ModeContextType | undefined>(undefined);
+
+export function ModeProvider({ children }: { children: ReactNode }) {
+  // Default to Recruiter mode so Resume & LinkedIn visitors land directly on a clean executive view
+  const [mode, setMode] = useState<Mode>("recruiter");
+  const [terminalOpen, setTerminalOpen] = useState(false);
+
+  const toggleMode = () => {
+    setMode((prev) => (prev === "recruiter" ? "developer" : "recruiter"));
+  };
+
+  return (
+    <ModeContext.Provider value={{ mode, setMode, toggleMode, terminalOpen, setTerminalOpen }}>
+      {children}
+    </ModeContext.Provider>
+  );
+}
+
+export function useMode() {
+  const context = useContext(ModeContext);
+  if (context === undefined) {
+    throw new Error("useMode must be used within a ModeProvider");
+  }
+  return context;
+}
