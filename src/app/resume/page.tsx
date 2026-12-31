@@ -219,6 +219,21 @@ export default function ResumePage() {
                       <li key={d}>{d}</li>
                     ))}
                   </ul>
+                  {edu.certificates && edu.certificates.length > 0 && (
+                    <div className="no-print flex flex-wrap gap-2 pt-1.5">
+                      {edu.certificates.map((cert) => (
+                        <a
+                          key={cert.url}
+                          href={cert.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-emerald-700 hover:underline"
+                        >
+                          {cert.label} <ExternalLink className="w-2.5 h-2.5" />
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
@@ -245,6 +260,21 @@ export default function ResumePage() {
                       <li key={h}>{h}</li>
                     ))}
                   </ul>
+                  {exp.certificates && exp.certificates.length > 0 && (
+                    <div className="no-print flex flex-wrap gap-3 pt-1">
+                      {exp.certificates.map((cert) => (
+                        <a
+                          key={cert.url}
+                          href={cert.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-emerald-700 hover:underline"
+                        >
+                          {cert.label} <ExternalLink className="w-2.5 h-2.5" />
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

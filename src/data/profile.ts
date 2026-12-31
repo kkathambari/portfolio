@@ -1,3 +1,11 @@
+export interface CertificateLink {
+  label: string;
+  title: string;
+  issuer: string;
+  date: string;
+  url: string;
+}
+
 export interface ExperienceItem {
   period: string;
   role: string;
@@ -6,6 +14,7 @@ export interface ExperienceItem {
   type: "Internship" | "Research" | "Education";
   summary: string;
   highlights: string[];
+  certificates?: CertificateLink[];
 }
 
 export interface EducationItem {
@@ -15,6 +24,7 @@ export interface EducationItem {
   location: string;
   grade: string;
   details: string[];
+  certificates?: CertificateLink[];
 }
 
 export interface SkillGroup {
@@ -152,16 +162,32 @@ export const SKILL_GROUPS: SkillGroup[] = [
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
-    period: "Apr 2026 – Present",
-    role: "Technical Intern (CodeNerds Program)",
-    organization: "Gradtwin Services",
+    period: "Apr 2026 – Jun 2026",
+    role: "Machine Learning Intern",
+    organization: "Gradtwin Services (OPC) Pvt. Ltd.",
     location: "Chennai, India",
     type: "Internship",
     summary:
-      "Participating in the CodeNerds Program with real-time, hands-on engineering exposure focused on practical problem solving and production readiness.",
+      "Completed an onsite/applied Machine Learning internship recognized with a “Par Excellence” performance rating, delivering the AURA spatial-temporal deep learning screening system.",
     highlights: [
-      "Contributing to real-time technical tasks emphasizing clean software engineering fundamentals and industry workflows.",
-      "Strengthening end-to-end debugging, API development, and collaborative engineering execution.",
+      "Engineered AURA — “AI-Powered Early Screening of Autism-associated Motor Stereotyped Behaviors Using Spatial-temporal Deep Learning” (ResNet-18 + TCN + FFT).",
+      "Certified by Gradtwin Services HR (18 July 2026) with both an Internship Experience Certificate and Project Completion Letter.",
+    ],
+    certificates: [
+      {
+        label: "Internship Certificate",
+        title: "Internship Experience Certificate — Machine Learning Domain",
+        issuer: "Gradtwin Services (OPC) Private Limited, Chennai",
+        date: "18 July 2026",
+        url: "/certificates/gradtwin-ml-internship.pdf",
+      },
+      {
+        label: "AURA Project Letter",
+        title: "Project Completion Letter — AURA (Spatial-temporal Deep Learning)",
+        issuer: "Gradtwin Services (OPC) Private Limited, Chennai",
+        date: "18 July 2026",
+        url: "/certificates/gradtwin-aura-project.pdf",
+      },
     ],
   },
   {
@@ -181,15 +207,23 @@ export const EXPERIENCE: ExperienceItem[] = [
   {
     period: "2023",
     role: "Research Collaborator",
-    organization: "UC Berkeley",
+    organization: "UC Berkeley — Haas School of Business",
     location: "Remote",
     type: "Research",
     summary:
-      "Collaborated remotely with an international research team on cryptographic protection for sensitive field survey data.",
+      "Assisted Prof. David I. Levine's research team in deploying encryption workflows on KoboToolbox to protect sensitive personal data during field enumeration.",
     highlights: [
-      "Implemented end-to-end encryption workflows for secure data collection on KoboToolbox.",
-      "Ensured safe storage and transmission of personal data aligned with international research ethics protocols.",
-      "Delivered asynchronous technical collaboration across global time zones.",
+      "Configured and validated end-to-end encryption on KoboToolbox for enumerator data collection.",
+      "Recognized in an official UC Berkeley letter (Aug 9, 2023) signed by Eugene E. and Catherine M. Trefethen Professor David I. Levine.",
+    ],
+    certificates: [
+      {
+        label: "UC Berkeley Letter",
+        title: "Letter of Appreciation — KoboToolbox Encryption Collaboration",
+        issuer: "Prof. David I. Levine, Haas School of Business, UC Berkeley",
+        date: "August 9, 2023",
+        url: "/certificates/uc-berkeley-kobotoolbox.pdf",
+      },
     ],
   },
 ];
@@ -199,7 +233,7 @@ export const EDUCATION: EducationItem[] = [
     period: "2021 – 2027",
     degree: "Integrated M.Tech in Computer Science & Engineering",
     institution: "Bharathidasan University",
-    location: "Tamil Nadu, India",
+    location: "Tiruchirappalli, Tamil Nadu, India",
     grade: "CGPA: 8.1 / 10",
     details: [
       "Specialization in Artificial Intelligence, Machine Learning, and Cybersecurity.",
@@ -208,14 +242,23 @@ export const EDUCATION: EducationItem[] = [
     ],
   },
   {
-    period: "2023",
-    degree: "Diploma in Cyber Security Management",
-    institution: "National Academy of Cyber Security",
-    location: "India",
-    grade: "Distinction",
+    period: "Aug 2021 – Mar 2022",
+    degree: "Diploma in Cyber Security Management (8 Months)",
+    institution: "MSME Technology Centre (Govt. of India) • NACS Hyderabad",
+    location: "Manikonda, Hyderabad, India",
+    grade: "Cert. No. 220064",
     details: [
-      "Covered Ethical Hacking, Cyber Law, Incident Response, and Information Security Management.",
-      "Applied defensive security practices across network inspection, web app audits, and phishing prevention.",
+      "Certificate of Assessment issued 18 Oct 2022 by MSME Technology Centre (Indo German Tool Room, Indore), Ministry of MSME, Govt. of India.",
+      "Conducted by Bharat Seva Skill Development Centre at National Academy of Cyber Security, Hyderabad.",
+    ],
+    certificates: [
+      {
+        label: "View Diploma Certificate",
+        title: "Diploma in Cyber Security Management — Certificate of Assessment",
+        issuer: "MSME Technology Centre (IGTR, Indore), Govt. of India",
+        date: "18 Oct 2022 • Cert. No. 220064",
+        url: "/certificates/msme-cyber-security-diploma.webp",
+      },
     ],
   },
 ];
@@ -228,14 +271,15 @@ Flagship Work:
 • AIVA — Adaptive Multi-Agent Viva Assessment Framework (LangGraph, Hybrid RAG: BM25 + ChromaDB + RRF, Knowledge Graphs, 15k-step DQN RL, FastAPI & Next.js)
 • TestPilot AI — Local-first AI website & API QA workstation with Playwright, HTTPX, OpenAPI sync, RAM-only auth state & safety rails (93 passing tests, 90% coverage, 0 mypy errors)
 • ResearchScribe v3.0 — Evidence-grounded GitHub-to-Research-Paper & PaperOrchestra multi-agent pipeline with citation verification and LaTeX export (76 automated tests)
+• AURA — Privacy-first offline computer vision screening system (ResNet-18 + TCN + FFT) completed during my Gradtwin Services ML Internship
 • Regime-Adaptive GRU — Audited 5-model financial time-series ablation across AAPL & MSFT (+35.06% return, 1.099 Sharpe on MSFT)
-• AURA — Privacy-first offline computer vision screening system (ResNet-18 + TCN + FFT rhythmicity verification)
 • VivaForge — Live serverless BM25 RAG viva tutor deployed on Render (Gemini 2.5 Flash)
 
-Experience & Research:
-• Technical Intern (CodeNerds Program) — Gradtwin Services, Chennai (Apr 2026 – Present)
+Verified Experience & Credentials:
+• Machine Learning Intern — Gradtwin Services, Chennai (Apr – Jun 2026, “Par Excellence” rating + AURA project letter)
+• Research Collaborator — UC Berkeley Haas School of Business (2023, KoboToolbox encryption; letter signed by Prof. David I. Levine)
 • Cybersecurity Intern — CodeAlpha (2024)
-• Research Collaborator — UC Berkeley (Remote, 2023) — End-to-end encryption for KoboToolbox
+• Diploma in Cyber Security Management — MSME Technology Centre, Govt. of India / NACS Hyderabad (Cert. No. 220064, 2022)
 
 Open to AI/ML Engineer, Applied AI, LLM Systems, and Research Engineering roles.
 Portfolio: ${SITE_URL} | GitHub: https://github.com/kkathambari | Email: kkathambari@gmail.com`;

@@ -8,6 +8,7 @@ import {
   ArrowRight,
   CheckCircle2,
   ExternalLink,
+  FileCheck2,
   Layers,
   Target,
 } from "lucide-react";
@@ -24,6 +25,9 @@ import {
   ReferenceLine,
 } from "recharts";
 import type { ProjectDetail } from "@/data/projects-detail";
+import CertificateModal, {
+  type CertificateModalItem,
+} from "@/components/ui/CertificateModal";
 
 // Exact audited empirical numbers from github.com/kkathambari/RS README (Seed 2024, 5-bps cost)
 const ABLATION_DATA = [
@@ -47,6 +51,7 @@ export default function ProjectCaseStudyClient({
   nextProject,
 }: ProjectCaseStudyClientProps) {
   const [activeStep, setActiveStep] = useState(0);
+  const [activeCert, setActiveCert] = useState<CertificateModalItem | null>(null);
 
   return (
     <div className="min-h-screen py-12 md:py-16">
@@ -96,6 +101,15 @@ export default function ProjectCaseStudyClient({
               >
                 <FaGithub className="w-4 h-4" /> View Repository ({project.repoName})
               </a>
+              {project.certificate && (
+                <button
+                  type="button"
+                  onClick={() => setActiveCert(project.certificate ?? null)}
+                  className="inline-flex items-center gap-2 rounded-2xl glass-pill border-emerald-300 bg-emerald-50/90 px-6 py-3 text-sm font-bold text-emerald-700 hover:bg-emerald-100 transition-colors"
+                >
+                  <FileCheck2 className="w-4 h-4" /> View {project.certificate.label}
+                </button>
+              )}
               {project.liveUrl && (
                 <a
                   href={project.liveUrl}
@@ -350,6 +364,8 @@ export default function ProjectCaseStudyClient({
           )}
         </nav>
       </div>
+
+      <CertificateModal item={activeCert} onClose={() => setActiveCert(null)} />
     </div>
   );
 }

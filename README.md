@@ -17,8 +17,9 @@ Personal portfolio built with **Next.js 16 (App Router)**, **React 19**, **TypeS
 
 ```text
 ├── public/
-│   └── kathambari-profile.webp     # Optimized portrait (~68 KB)
-│   # Optional: drop Kathambari_Kathirvel_Resume.pdf here for direct PDF downloads
+│   ├── kathambari-profile.webp          # Optimized portrait (~68 KB)
+│   ├── Kathambari_Kathirvel_Resume.pdf  # 1-page ATS-friendly resume PDF
+│   └── certificates/                    # Verified PDFs & MSME diploma image
 ├── src/
 │   ├── app/
 │   │   ├── opengraph-image.tsx     # Dynamic OG / Twitter preview card (1200×630)

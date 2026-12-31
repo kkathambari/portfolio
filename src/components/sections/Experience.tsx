@@ -1,24 +1,37 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Briefcase, GraduationCap, MapPin, ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  BadgeCheck,
+  Briefcase,
+  FileCheck2,
+  GraduationCap,
+  MapPin,
+} from "lucide-react";
 import { EDUCATION, EXPERIENCE } from "@/data/profile";
+import CertificateModal, {
+  type CertificateModalItem,
+} from "@/components/ui/CertificateModal";
 
 export default function Experience() {
+  const [activeCert, setActiveCert] = useState<CertificateModalItem | null>(null);
+
   return (
     <section id="experience" className="py-20 md:py-24">
       <div className="container mx-auto max-w-7xl px-4 md:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div className="space-y-3">
             <span className="inline-flex items-center rounded-full glass-pill px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-indigo-700">
-              Background
+              Verified Background
             </span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900">
               Experience & <span className="text-gradient">Education</span>
             </h2>
             <p className="text-slate-600 max-w-2xl text-base sm:text-lg">
-              Internships, international research collaboration, and academic foundation in Computer Science & Cybersecurity.
+              Internships, international research collaboration, and credentials backed by official certificates and signed letters.
             </p>
           </div>
           <Link
@@ -49,9 +62,16 @@ export default function Experience() {
                   <span className="absolute -left-[26px] top-7 h-4 w-4 rounded-full bg-gradient-to-br from-indigo-500 to-pink-500 ring-4 ring-white/90 shadow-md shadow-indigo-500/30" />
                   <div className="relative z-10">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                      <span className="font-mono text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2.5 py-0.5 rounded-full">
-                        {item.period}
-                      </span>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-mono text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2.5 py-0.5 rounded-full">
+                          {item.period}
+                        </span>
+                        {item.certificates && item.certificates.length > 0 && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+                            <BadgeCheck className="w-3 h-3" /> Verified
+                          </span>
+                        )}
+                      </div>
                       <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
                         <MapPin className="w-3.5 h-3.5 text-pink-500" /> {item.location}
                       </span>
@@ -71,6 +91,29 @@ export default function Experience() {
                         </li>
                       ))}
                     </ul>
+
+                    {item.certificates && item.certificates.length > 0 && (
+                      <div className="flex flex-wrap gap-2 mt-4 pt-4 border-t border-indigo-900/10">
+                        {item.certificates.map((cert) => (
+                          <button
+                            key={cert.url}
+                            type="button"
+                            onClick={() =>
+                              setActiveCert({
+                                title: cert.title,
+                                issuer: cert.issuer,
+                                date: cert.date,
+                                url: cert.url,
+                              })
+                            }
+                            className="inline-flex items-center gap-1.5 rounded-xl bg-white/80 border border-emerald-200 px-3 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-50 hover:border-emerald-300 transition-colors shadow-sm"
+                          >
+                            <FileCheck2 className="w-3.5 h-3.5 text-emerald-600" />
+                            {cert.label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </motion.div>
               ))}
@@ -116,6 +159,29 @@ export default function Experience() {
                         </li>
                       ))}
                     </ul>
+
+                    {edu.certificates && edu.certificates.length > 0 && (
+                      <div className="flex flex-wrap gap-2 mt-4 pt-4 border-t border-indigo-900/10">
+                        {edu.certificates.map((cert) => (
+                          <button
+                            key={cert.url}
+                            type="button"
+                            onClick={() =>
+                              setActiveCert({
+                                title: cert.title,
+                                issuer: cert.issuer,
+                                date: cert.date,
+                                url: cert.url,
+                              })
+                            }
+                            className="inline-flex items-center gap-1.5 rounded-xl bg-white/80 border border-emerald-200 px-3 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-50 hover:border-emerald-300 transition-colors shadow-sm"
+                          >
+                            <FileCheck2 className="w-3.5 h-3.5 text-emerald-600" />
+                            {cert.label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </motion.div>
               ))}
@@ -123,6 +189,8 @@ export default function Experience() {
           </div>
         </div>
       </div>
+
+      <CertificateModal item={activeCert} onClose={() => setActiveCert(null)} />
     </section>
   );
 }

@@ -178,11 +178,11 @@ export default function Hero() {
                     <div className="mt-4 grid grid-cols-1 gap-2">
                       <div className="flex items-center gap-2.5 rounded-2xl bg-gradient-to-r from-emerald-500/10 to-cyan-500/10 border border-white/80 px-3.5 py-2.5 text-xs font-medium text-slate-800">
                         <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                        <span>UC Berkeley Research Collaborator (E2E Encryption)</span>
+                        <span>UC Berkeley Letter — Prof. David I. Levine (2023)</span>
                       </div>
                       <div className="flex items-center gap-2.5 rounded-2xl bg-gradient-to-r from-indigo-500/10 to-pink-500/10 border border-white/80 px-3.5 py-2.5 text-xs font-medium text-slate-800">
                         <Terminal className="w-4 h-4 text-indigo-600 shrink-0" />
-                        <span>Gradtwin Services Technical Intern (Apr 2026–Present)</span>
+                        <span>Gradtwin ML Intern (Apr–Jun 2026) • Par Excellence</span>
                       </div>
                     </div>
                   </div>

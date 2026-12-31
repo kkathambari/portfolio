@@ -28,6 +28,13 @@ export interface ProjectSummary {
   summary: string;
   techStack: string[];
   metrics: ProjectMetric[];
+  certificate?: {
+    label: string;
+    title: string;
+    issuer: string;
+    date: string;
+    url: string;
+  };
 }
 
 // Ordered to lead with AI/ML flagship systems: AIVA, TestPilot AI, ResearchScribe v3.0
@@ -179,7 +186,7 @@ export const PROJECT_SUMMARIES: ProjectSummary[] = [
     language: "Python",
     accentColor: "#06b6d4",
     summary:
-      "Offline, edge-AI computer vision framework combining ResNet-18 spatial extraction, Temporal Convolutional Networks (TCN), and FFT rhythmicity verification to screen repetitive motor behaviors.",
+      "Offline, edge-AI computer vision framework built during my Gradtwin Services ML Internship (Apr–Jun 2026), combining ResNet-18, TCN, and FFT rhythmicity checks to screen repetitive motor behaviors.",
     techStack: [
       "Python",
       "PyTorch",
@@ -196,6 +203,13 @@ export const PROJECT_SUMMARIES: ProjectSummary[] = [
       { label: "Backbone", value: "ResNet-18 + TCN" },
       { label: "Report Exports", value: "PDF & HTML" },
     ],
+    certificate: {
+      label: "Completion Letter",
+      title: "Project Completion Letter — AURA (Spatial-temporal Deep Learning)",
+      issuer: "Gradtwin Services (OPC) Private Limited, Chennai",
+      date: "18 July 2026",
+      url: "/certificates/gradtwin-aura-project.pdf",
+    },
   },
   {
     slug: "vivaforge",

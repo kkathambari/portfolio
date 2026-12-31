@@ -10,6 +10,13 @@ export interface ResearchItem {
   repoUrl?: string;
   citationKey: string;
   bibtex: string;
+  certificate?: {
+    label: string;
+    title: string;
+    issuer: string;
+    date: string;
+    url: string;
+  };
   tableData?: {
     caption: string;
     headers: string[];
@@ -125,21 +132,28 @@ export const RESEARCH_ITEMS: ResearchItem[] = [
     id: "kobo-berkeley",
     year: "2023",
     title: "End-to-End Encryption for Field Survey Research (KoboToolbox)",
-    venue: "UC Berkeley Remote Research Collaboration",
+    venue: "UC Berkeley — Haas School of Business (Prof. David I. Levine)",
     status: "Field Collaboration",
     domain: "Applied Cryptography • Data Privacy",
     summary:
-      "Implemented end-to-end encryption workflows for sensitive data collection on KoboToolbox, supporting personal data compliance and research ethics protocols across an international team.",
+      "Assisted Prof. David I. Levine's research team in configuring encryption on KoboToolbox for field enumerator data collection, protecting sensitive personal data in compliance with research ethics protocols.",
     keyFindings: [
-      "Secured survey data both in transit and at rest for field research workflows.",
-      "Delivered asynchronous remote engineering aligned with international privacy standards.",
+      "Enabled reliable end-to-end encryption for field research survey submissions.",
+      "Documented in an official UC Berkeley letter of appreciation signed August 9, 2023.",
     ],
+    certificate: {
+      label: "UC Berkeley Letter",
+      title: "Letter of Appreciation — KoboToolbox Encryption Collaboration",
+      issuer: "Prof. David I. Levine, Haas School of Business, UC Berkeley",
+      date: "August 9, 2023",
+      url: "/certificates/uc-berkeley-kobotoolbox.pdf",
+    },
     citationKey: "kathambari2023kobo",
     bibtex: `@misc{kathambari2023kobo,
   title={End-to-End Encryption for Secure Data Collection on KoboToolbox},
   author={Kathambari Kathirvel},
   year={2023},
-  note={Remote Research Collaboration, UC Berkeley}
+  note={Remote Research Collaboration with Prof. David I. Levine, Haas School of Business, UC Berkeley}
 }`,
   },
 ];

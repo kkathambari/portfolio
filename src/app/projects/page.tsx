@@ -3,12 +3,15 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, ExternalLink, Search } from "lucide-react";
+import { ArrowRight, ExternalLink, FileCheck2, Search } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import {
   PROJECT_SUMMARIES,
   type ProjectCategory,
 } from "@/data/projects-summary";
+import CertificateModal, {
+  type CertificateModalItem,
+} from "@/components/ui/CertificateModal";
 
 const CATEGORIES: ("All" | ProjectCategory)[] = [
   "All",
@@ -38,6 +41,7 @@ const CATEGORY_CHIP: Record<string, string> = {
 export default function ProjectsPage() {
   const [selectedCategory, setSelectedCategory] = useState<"All" | ProjectCategory>("All");
   const [query, setQuery] = useState("");
+  const [activeCert, setActiveCert] = useState<CertificateModalItem | null>(null);
 
   const filtered = useMemo(() => {
     return PROJECT_SUMMARIES.filter((p) => {
@@ -214,6 +218,16 @@ export default function ProjectsPage() {
                       Read Case Study <ArrowRight className="w-4 h-4" />
                     </Link>
                     <div className="flex items-center gap-2">
+                      {project.certificate && (
+                        <button
+                          type="button"
+                          onClick={() => setActiveCert(project.certificate ?? null)}
+                          title={project.certificate.title}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-emerald-300 bg-emerald-50 text-xs font-bold text-emerald-700 hover:bg-emerald-100 transition-colors"
+                        >
+                          <FileCheck2 className="w-3 h-3" /> Letter
+                        </button>
+                      )}
                       {project.liveUrl && (
                         <a
                           href={project.liveUrl}
@@ -241,6 +255,8 @@ export default function ProjectsPage() {
           </div>
         )}
       </div>
+
+      <CertificateModal item={activeCert} onClose={() => setActiveCert(null)} />
     </div>
   );
 }

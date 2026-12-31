@@ -1,10 +1,14 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight, ExternalLink, FileCheck2 } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { FEATURED_PROJECT_SUMMARIES, PROJECT_SUMMARIES } from "@/data/projects-summary";
+import CertificateModal, {
+  type CertificateModalItem,
+} from "@/components/ui/CertificateModal";
 
 const CATEGORY_STYLES: Record<string, { bar: string; chip: string }> = {
   "Multi-Agent AI": {
@@ -31,6 +35,7 @@ const CATEGORY_STYLES: Record<string, { bar: string; chip: string }> = {
 
 export default function FeaturedProjects() {
   const featured = FEATURED_PROJECT_SUMMARIES;
+  const [activeCert, setActiveCert] = useState<CertificateModalItem | null>(null);
 
   return (
     <section id="projects" className="py-20 md:py-24">
@@ -154,6 +159,16 @@ export default function FeaturedProjects() {
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </Link>
                     <div className="flex items-center gap-2">
+                      {project.certificate && (
+                        <button
+                          type="button"
+                          onClick={() => setActiveCert(project.certificate ?? null)}
+                          title={project.certificate.title}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-emerald-300 bg-emerald-50 text-xs font-bold text-emerald-700 hover:bg-emerald-100 transition-colors"
+                        >
+                          <FileCheck2 className="w-3 h-3" /> Verified
+                        </button>
+                      )}
                       {project.liveUrl && (
                         <a
                           href={project.liveUrl}
@@ -182,6 +197,8 @@ export default function FeaturedProjects() {
           })}
         </div>
       </div>
+
+      <CertificateModal item={activeCert} onClose={() => setActiveCert(null)} />
     </section>
   );
 }

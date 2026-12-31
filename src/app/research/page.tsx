@@ -2,12 +2,16 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, Copy, ExternalLink, Quote, BookOpen } from "lucide-react";
+import { Check, Copy, ExternalLink, FileCheck2, Quote, BookOpen } from "lucide-react";
 import { RESEARCH_ITEMS } from "@/data/research";
+import CertificateModal, {
+  type CertificateModalItem,
+} from "@/components/ui/CertificateModal";
 
 export default function ResearchPage() {
   const [openBibtex, setOpenBibtex] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [activeCert, setActiveCert] = useState<CertificateModalItem | null>(null);
 
   const copyBibtex = (id: string, bibtex: string) => {
     navigator.clipboard.writeText(bibtex);
@@ -116,6 +120,16 @@ export default function ResearchPage() {
               )}
 
               <div className="pt-4 border-t border-indigo-900/10 flex flex-wrap items-center gap-3 relative z-10">
+                {item.certificate && (
+                  <button
+                    type="button"
+                    onClick={() => setActiveCert(item.certificate ?? null)}
+                    className="inline-flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-300 px-4 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition-colors"
+                  >
+                    <FileCheck2 className="w-3.5 h-3.5 text-emerald-600" />
+                    {item.certificate.label}
+                  </button>
+                )}
                 {item.repoUrl && (
                   <a
                     href={item.repoUrl}
@@ -168,6 +182,8 @@ export default function ResearchPage() {
           ))}
         </div>
       </div>
+
+      <CertificateModal item={activeCert} onClose={() => setActiveCert(null)} />
     </div>
   );
 }
